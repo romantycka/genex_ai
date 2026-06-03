@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Použití AI ve společnosti GENEX VS, s.r.o.</title>
+  <meta name="description" content="Webová prezentace použití AI a LLM modelů ve společnosti GENEX VS, s.r.o.">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #101a33;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: #f5f7fb;
+      --muted: #b9c2d3;
+      --accent: #5de1c4;
+      --accent2: #7aa7ff;
+      --line: rgba(255,255,255,.18);
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(93,225,196,.28), transparent 34rem),
+        radial-gradient(circle at top right, rgba(122,167,255,.25), transparent 36rem),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.18));
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1160px, calc(100% - 34px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(11,16,32,.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #06101c;
+      font-weight: 900;
+      box-shadow: 0 10px 30px rgba(93,225,196,.25);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .navlinks a {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 14px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      transition: .2s ease;
+    }
+
+    .navlinks a:hover {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 86px 0 64px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      background: rgba(93,225,196,.11);
+      border: 1px solid rgba(93,225,196,.25);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 750;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: .98;
+      margin: 0 0 24px;
+      letter-spacing: -2.5px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.55;
+      margin: 0 0 30px;
+      max-width: 760px;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: .2s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #06101c;
+      border-color: transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0,0,0,.2);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      right: -70px;
+      top: -70px;
+      background: rgba(93,225,196,.16);
+    }
+
+    .stat {
+      position: relative;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat:last-child { border-bottom: 0; }
+
+    .stat strong {
+      display: block;
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    section {
+      padding: 54px 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -1.3px;
+      margin: 0;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 14px 42px rgba(0,0,0,.16);
+    }
+
+    .card.highlight {
+      background: linear-gradient(180deg, rgba(93,225,196,.14), rgba(255,255,255,.07));
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.1);
+      border: 1px solid var(--line);
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      margin: 0 0 14px;
+      font-size: 23px;
+      letter-spacing: -.4px;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    li {
+      color: var(--muted);
+      line-height: 1.5;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .people {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .person {
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .person::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(122,167,255,.14);
+      pointer-events: none;
+    }
+
+    .person-top {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #06101c;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .person h3 { margin: 0 0 4px; }
+    .role { color: var(--muted); margin: 0; }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .num {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: rgba(93,225,196,.13);
+      color: var(--accent);
+      border: 1px solid rgba(93,225,196,.28);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .step h3 {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .notice {
+      background: linear-gradient(135deg, rgba(93,225,196,.16), rgba(122,167,255,.13));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .notice h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 10px; }
+    .notice p { margin: 0; color: var(--muted); line-height: 1.55; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 30px 0;
+      margin-top: 34px;
+      font-size: 14px;
+    }
+
+    .footerline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid, .people, .workflow, .notice {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-title p {
+        margin-top: 12px;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .navlinks {
+        justify-content: flex-start;
+      }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      header { position: static; background: #fff; }
+      .card, .hero-card, .step, .notice { border: 1px solid #ddd; box-shadow: none; background: #fff; }
+      .lead, .section-title p, li, .role, .step p, .notice p, footer { color: #333; }
+      .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Úvod">
+        <span class="logo">AI</span>
+        <span>GENEX VS, s.r.o.</span>
+      </a>
+      <nav class="navlinks" aria-label="Hlavní navigace">
+        <a href="#oblasti">Oblasti využití</a>
+        <a href="#lide">Role</a>
+        <a href="#postup">Doporučený postup</a>
+        <a href="#vystup">Výstup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Umělá inteligence · LLM modely · Firemní praxe</div>
+        <h1>Použití <span>AI</span><br>ve společnosti GENEX VS, s.r.o.</h1>
+        <p class="lead">Přehled praktických oblastí, kde mohou LLM modely pomáhat při práci s daty, dokumenty, internetem, komunikací a administrativou.</p>
+        <div class="cta">
+          <a class="btn primary" href="#oblasti">Zobrazit oblasti využití</a>
+          <a class="btn" href="#lide">Přejít na pracovní role</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Shrnutí prezentace">
+        <div class="stat">
+          <strong>4</strong>
+          <span>hlavní oblasti využití AI ve firemní administrativě a analytice</span>
+        </div>
+        <div class="stat">
+          <strong>2</strong>
+          <span>pracovní zaměření: Ilona Žaludová a Zdenka Hrubá</span>
+        </div>
+        <div class="stat">
+          <strong>1</strong>
+          <span>cíl: rychlejší, přesnější a přehlednější zpracování požadavků</span>
+        </div>
+      </aside>
+    </div>
+
+    <section id="oblasti">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Hlavní oblasti využití</h2>
+          <p>AI zde slouží jako praktický pracovní asistent pro opakované, časově náročné a textově nebo datově rozsáhlé úkoly.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card highlight">
+            <div class="icon">📊</div>
+            <h3>Správa dat, tabulek a analýzy</h3>
+            <ul>
+              <li><strong>Zpracování dat v Excelu:</strong> správa excelových tabulek, úpravy, doplňování a vytváření obsahu.</li>
+              <li><strong>Výstupy na míru:</strong> tvorba datových výstupů, grafů a reportů podle konkrétního zadání.</li>
+              <li><strong>Analýza prodejů:</strong> vyhodnocování prodejů a obratů podle vnitrofiremních potřeb.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">📄</div>
+            <h3>Práce s dokumenty a textem</h3>
+            <ul>
+              <li><strong>Analýza a sumarizace:</strong> souhrny z dlouhých textů, PDF dokumentů, smluv a nepřehledných podkladů.</li>
+              <li><strong>Tvorba textů:</strong> psaní popisů, návodů a pracovních textů podle zadání.</li>
+              <li><strong>Příprava prezentací:</strong> tvorba reprezentativních prezentací a dokumentů.</li>
+              <li><strong>Překlady:</strong> překlady dokumentů i textů z obrázků z různých světových jazyků.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🌐</div>
+            <h3>Práce s internetem a rešerše</h3>
+            <ul>
+              <li><strong>Analýza webových stránek:</strong> vytváření souhrnů z rozsáhlých a komplexních webů.</li>
+              <li><strong>Vysvětlení odborného obsahu:</strong> interpretace technických, právních a jinak složitých informací.</li>
+              <li><strong>Asistence při vyhledávání:</strong> efektivní hledání informací a tvorba rešerší.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">✉️</div>
+            <h3>Komunikace a administrativa</h3>
+            <ul>
+              <li><strong>E-mailová korespondence:</strong> návrhy odpovědí na složité a obsáhlé e-maily.</li>
+              <li><strong>Návrhy řešení:</strong> u komplexních požadavků příprava konkrétních postupů, jak situaci řešit.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lide">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Pracovní role a zaměření</h2>
+          <p>Použití AI je vhodné přizpůsobit konkrétní pracovní agendě, typu dat a odpovědnosti jednotlivých osob.</p>
+        </div>
+
+        <div class="people">
+          <article class="card person">
+            <div class="person-top">
+              <div class="avatar">IŽ</div>
+              <div>
+                <h3>Ilona Žaludová</h3>
+                <p class="role">Data · dokumenty · rešerše · administrativa</p>
+              </div>
+            </div>
+            <ul>
+              <li>Správa a úprava excelových tabulek.</li>
+              <li>Tvorba grafů, reportů a výstupů na míru.</li>
+              <li>Analýza prodejů a obratů.</li>
+              <li>Souhrny dokumentů, PDF souborů a smluv.</li>
+              <li>Tvorba textů, prezentací a překladů.</li>
+              <li>Podpora při rešerších, e-mailech a návrzích řešení.</li>
+            </ul>
+          </article>
+
+          <article class="card person">
+            <div class="person-top">
+              <div class="avatar">ZH</div>
+              <div>
+                <h3>Zdenka Hrubá</h3>
+                <p class="role">Kontrola vyúčtování · konsignační sklady · dodavatelské faktury</p>
+              </div>
+            </div>
+            <ul>
+              <li>Kontrola vyúčtování konsignačních skladů proti dodavatelské faktuře.</li>
+              <li>Porovnávání položek, cen, množství a případných rozdílů.</li>
+              <li>Příprava přehledů neshod a podkladů k dořešení.</li>
+              <li>Využití stejných AI postupů jako u Ilony, ale upravených pro její pracovní zaměření.</li>
+              <li>Podpora při práci s tabulkami, dokumenty, e-maily a interními postupy.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="postup">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Doporučený pracovní postup</h2>
+          <p>Pro bezpečné a užitečné využití AI je důležité zadávat přesné instrukce a výsledky vždy zkontrolovat.</p>
+        </div>
+
+        <div class="workflow">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Připravit podklady</h3>
+            <p>Tabulku, dokument, e-mail, PDF nebo konkrétní zadání k vyřešení.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Zadat cíl</h3>
+            <p>Jasně napsat, jaký výstup má vzniknout: souhrn, report, kontrola, graf nebo odpověď.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Nechat AI zpracovat návrh</h3>
+            <p>AI připraví strukturu, text, analýzu, porovnání nebo návrh řešení.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>Ověřit výsledek</h3>
+            <p>Člověk výstup zkontroluje, doplní interní znalost a schválí finální verzi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vystup">
+      <div class="wrap">
+        <div class="notice">
+          <div>
+            <h2>Výsledek pro firmu</h2>
+            <p>AI může zrychlit rutinní práci, zpřehlednit data, pomoci s dokumenty a ušetřit čas při komunikaci. Nenahrazuje rozhodování pracovníka, ale funguje jako výkonný asistent pro přípravu podkladů.</p>
+          </div>
+          <a class="btn primary" href="#top">Zpět nahoru</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footerline">
+      <span>GENEX VS, s.r.o. · Použití AI / LLM modelů</span>
+      <span>Připraveno jako webová prezentace pro online sdílení</span>
+    </div>
+  </footer>
+</body>
+</html>
