@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jak nám pomáhá chytrý pomocník (AI) — GENEX VS</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2430; --soft:#5c6473;
+    --line:#e9e6df; --accent:#2f7d63; --accent-soft:#e6f3ee; --sun:#f6c453; --sky:#dbe9ff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+  }
+  .wrap{width:100%; max-width:880px; margin:0 auto; padding:0 1.2rem;}
+  h1,h2,h3{line-height:1.2; letter-spacing:-.01em;}
+
+  /* HERO */
+  .hero{padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem); text-align:center;}
+  .kicker{display:inline-block; background:var(--accent-soft); color:var(--accent);
+    font-weight:700; font-size:.95rem; padding:.4rem 1rem; border-radius:999px; margin-bottom:1.2rem;}
+  .hero h1{font-size:clamp(2rem,5.5vw,3.2rem); margin:0 0 1rem;}
+  .hero p{font-size:clamp(1.1rem,2.4vw,1.35rem); color:var(--soft); max-width:38ch; margin:0 auto;}
+
+  section{padding:clamp(2rem,5vw,3.2rem) 0;}
+  .section-title{font-size:clamp(1.5rem,3.6vw,2.1rem); margin:0 0 .4rem; text-align:center;}
+  .section-sub{color:var(--soft); text-align:center; max-width:46ch; margin:0 auto 2rem;}
+
+  /* Velký vysvětlovací box */
+  .explain{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    padding:clamp(1.5rem,4vw,2.5rem); box-shadow:0 10px 30px rgba(31,36,48,.05);
+  }
+  .explain h2{font-size:clamp(1.5rem,3.6vw,2.1rem); margin:0 0 1rem;}
+  .explain p{margin:0 0 1rem;}
+  .explain p:last-child{margin-bottom:0;}
+  .big{font-size:1.15rem;}
+  mark{background:var(--sun); padding:0 .25em; border-radius:4px;}
+
+  /* Karty s příklady */
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.4rem;}
+  .card .emoji{font-size:2rem; line-height:1; display:block; margin-bottom:.6rem;}
+  .card h3{font-size:1.2rem; margin:0 0 .4rem;}
+  .card p{margin:0; color:var(--soft); font-size:1.02rem;}
+
+  /* Lidé */
+  .people{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  .person{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.5rem;}
+  .person .name{display:flex; align-items:center; gap:.7rem; margin-bottom:.8rem;}
+  .avatar{width:46px; height:46px; border-radius:50%; background:var(--accent); color:#fff;
+    display:grid; place-items:center; font-weight:700; flex:none;}
+  .person h3{margin:0; font-size:1.2rem;}
+  .person ul{margin:.4rem 0 0; padding-left:1.2rem; color:var(--soft);}
+  .person li{margin:.35rem 0;}
+
+  /* Kroky */
+  .steps{display:grid; gap:.9rem;}
+  .step{display:flex; gap:1rem; align-items:flex-start; background:var(--card);
+    border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.3rem;}
+  .num{width:38px; height:38px; flex:none; border-radius:50%; background:var(--sky); color:#1c4b9c;
+    font-weight:800; display:grid; place-items:center;}
+  .step h3{margin:0 0 .2rem; font-size:1.1rem;}
+  .step p{margin:0; color:var(--soft); font-size:1.02rem;}
+
+  /* Důležité upozornění */
+  .note{background:var(--accent-soft); border:1px solid #cfe7dd; border-radius:20px;
+    padding:clamp(1.4rem,4vw,2.2rem); text-align:center;}
+  .note .emoji{font-size:2.2rem;}
+  .note h2{font-size:clamp(1.4rem,3.4vw,2rem); margin:.5rem 0;}
+  .note p{margin:0 auto; max-width:42ch; color:#2c4940;}
+
+  footer{text-align:center; color:var(--soft); font-size:.95rem; padding:2.5rem 1.2rem 3rem; border-top:1px solid var(--line); margin-top:2rem;}
+
+  @media(max-width:600px){
+    .cards,.people{grid-template-columns:1fr;}
+    body{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="kicker">GENEX VS, s.r.o.</span>
+      <h1>Jak nám pomáhá chytrý pomocník v počítači</h1>
+      <p>Vysvětleno úplně jednoduše — i pro toho, kdo o tom nikdy neslyšel.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- CO TO JE -->
+    <section>
+      <div class="wrap">
+        <div class="explain">
+          <h2>Co je to vlastně „AI"? 🤖</h2>
+          <p class="big">Představte si <mark>hodně rychlého a trpělivého pomocníka</mark>, který bydlí v počítači.</p>
+          <p>Umí <strong>číst</strong>, <strong>psát</strong>, <strong>počítat</strong> a <strong>překládat</strong> — a zvládne toho za chvilku víc, než by člověk stihl za celý den.</p>
+          <p>Napíšete mu vlastními slovy, co potřebujete (jako byste psali zprávu kamarádovi), a&nbsp;on připraví návrh: třeba přehled, text nebo odpověď.</p>
+          <p>Jedna důležitá věc: <strong>pomocník se občas může splést.</strong> Proto po něm vždycky všechno zkontroluje člověk. Pomocník radí, ale&nbsp;rozhodujeme my.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- S ČÍM POMÁHÁ -->
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">S čím nám pomáhá</h2>
+        <p class="section-sub">Hlavně s nudnou a zdlouhavou prací, kterou je potřeba dělat pořád dokola.</p>
+        <div class="cards">
+          <div class="card">
+            <span class="emoji">📊</span>
+            <h3>Počítání a tabulky</h3>
+            <p>Srovná a sečte čísla v tabulkách a udělá z nich přehledný souhrn nebo graf — jako moc šikovná kalkulačka, která ještě umí vysvětlit.</p>
+          </div>
+          <div class="card">
+            <span class="emoji">📄</span>
+            <h3>Dlouhé papíry a texty</h3>
+            <p>Přečte dlouhý dokument nebo smlouvu a v pár větách řekne, co je tam důležité. Umí taky pomoct napsat text nebo návod.</p>
+          </div>
+          <div class="card">
+            <span class="emoji">🌐</span>
+            <h3>Hledání na internetu</h3>
+            <p>Najde informace a složité věci vysvětlí jednoduše — tak, aby jim rozuměl každý.</p>
+          </div>
+          <div class="card">
+            <span class="emoji">✉️</span>
+            <h3>E-maily</h3>
+            <p>Pomůže vymyslet a napsat odpověď na složitý nebo dlouhý e-mail.</p>
+          </div>
+          <div class="card">
+            <span class="emoji">🌍</span>
+            <h3>Překlady</h3>
+            <p>Přeloží text z cizího jazyka — dokonce i text vyfocený na obrázku.</p>
+          </div>
+          <div class="card">
+            <span class="emoji">⏰</span>
+            <h3>Šetří čas</h3>
+            <p>Nudnou práci udělá rychle, a tak zbyde víc času na věci, které musí vyřešit člověk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KDO TO POUŽÍVÁ -->
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">Kdo to u nás používá</h2>
+        <p class="section-sub">Každý ho používá na to, co dělá ve své práci.</p>
+        <div class="people">
+          <div class="person">
+            <div class="name">
+              <span class="avatar">IŽ</span>
+              <h3>Ilona Žaludová</h3>
+            </div>
+            <p style="margin:0;color:var(--soft)">Pracuje s čísly, dokumenty a e-maily. Pomocník jí pomáhá:</p>
+            <ul>
+              <li>spravovat a upravovat tabulky s čísly,</li>
+              <li>dělat z nich přehledy a grafy,</li>
+              <li>shrnout dlouhé dokumenty a smlouvy,</li>
+              <li>napsat texty a přeložit cizí jazyky,</li>
+              <li>najít informace a napsat e-maily.</li>
+            </ul>
+          </div>
+          <div class="person">
+            <div class="name">
+              <span class="avatar">ZH</span>
+              <h3>Zdenka Hrubá</h3>
+            </div>
+            <p style="margin:0;color:var(--soft)">Kontroluje, jestli sedí účty za zboží. Pomocník jí pomáhá:</p>
+            <ul>
+              <li>porovnat, co je ve skladu, s tím, co je na faktuře od dodavatele,</li>
+              <li>najít rozdíly v počtech kusů a v cenách,</li>
+              <li>připravit přehled toho, co nesedí a je potřeba dořešit.</li>
+            </ul>
+            <p style="margin:.6rem 0 0;color:var(--soft);font-size:.95rem">A k tomu používá stejnou pomoc jako Ilona — tabulky, dokumenty i e-maily.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JAK TO DĚLÁME -->
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">Jak to děláme — krok za krokem</h2>
+        <p class="section-sub">Pokaždé stejně jednoduše, ve čtyřech krocích.</p>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><div><h3>Připravíme podklady</h3><p>Vezmeme tabulku, dokument, e-mail nebo papír, se kterým potřebujeme pomoct.</p></div></div>
+          <div class="step"><span class="num">2</span><div><h3>Řekneme, co chceme</h3><p>Vlastními slovy napíšeme, co má vzniknout — třeba souhrn, přehled, kontrola nebo odpověď.</p></div></div>
+          <div class="step"><span class="num">3</span><div><h3>Pomocník připraví návrh</h3><p>Za chvilku vrátí hotový návrh: text, výpočet, porovnání nebo nápad, jak něco vyřešit.</p></div></div>
+          <div class="step"><span class="num">4</span><div><h3>Vždy to po něm zkontrolujeme</h3><p>Člověk si výsledek přečte, opraví a teprve potom ho schválí. Poslední slovo má vždycky člověk.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DŮLEŽITÉ -->
+    <section>
+      <div class="wrap">
+        <div class="note">
+          <span class="emoji">✅</span>
+          <h2>Hlavní myšlenka</h2>
+          <p>Chytrý pomocník nám ubere nudnou práci a ušetří čas. Ale&nbsp;<strong>nerozhoduje za nás</strong> — jen připraví podklady a poslední slovo má vždy člověk.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 GENEX VS, s.r.o. — jednoduché vysvětlení, jak nám pomáhá AI.
+  </footer>
+
+</body>
+</html>
